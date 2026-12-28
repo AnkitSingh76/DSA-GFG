@@ -5,8 +5,11 @@ class Solution {
         int v=adj.size();
         vector<int>color(v,-1);
         queue<int>q;
-        q.push(0);
-        color[0]=0;
+        for(int i=0;i<v;i++){
+            if(color[i]!=-1)
+            continue;
+        q.push(i);
+        color[i]=0;
         
         while(!q.empty()){
             int node=q.front();
@@ -22,6 +25,7 @@ class Solution {
                     return 0;
                 }
             }
+        }
         }
         return 1;
     }
